@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: config-demo-app
+  name: config-demo-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: config-demo-app
+  template:
+    metadata:
+      labels:
+        app: config-demo-app
+    spec:
+      containers:
+      - image: sanjanadas/flask-app-probes
+        name: flask-app-probes
+        envFrom:
+        - configKeyRef: {name: app-config}
+        env:
+        - name: DB_PASSWORD
+          valueFrom:
+            secretkeyRef: {name: db-secret, key: root-password}
+        ports:
+        - containerPort: 5000
+        livenessProbe:
+          httpGet:
+            path: /live
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 5000
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          failureThreashold: 3
+        resources:
+          requests: {cpu: 100m, memory: 128Mi}
+          limits: {cpu: 250m, memory: 256Mi}

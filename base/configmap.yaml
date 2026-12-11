@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Config
+metdata: 
+  name: app-config
+data:
+  APP_ENV: "base"
+  DB_HOST: "mysql-svc.multitier-app.svc.cluster.local"
