@@ -15,14 +15,14 @@ spec:
         app: config-demo-app
     spec:
       containers:
-      - image: sanjanadas/flask-app-probes
+      - image: sanjanadas/flask-app-probes:v1
         name: flask-app-probes
         envFrom:
-        - configKeyRef: {name: app-config}
+        - configMapRef: {name: app-config}
         env:
         - name: DB_PASSWORD
           valueFrom:
-            secretkeyRef: {name: db-secret, key: root-password}
+            secretKeyRef: {name: db-secret, key: root-password}
         ports:
         - containerPort: 5000
         livenessProbe:
@@ -38,7 +38,7 @@ spec:
             port: 5000
           initialDelaySeconds: 2
           periodSeconds: 5
-          failureThreashold: 3
+          failureThreshold: 3
         resources:
           requests: {cpu: 100m, memory: 128Mi}
           limits: {cpu: 250m, memory: 256Mi}
